@@ -565,23 +565,7 @@ class Client:
                 user_seed = None
                 with open(creds, 'rb', buffering=0) as f:
                     for line in f:
-                        # Detect line where the NKEY would start and end,
-                        # then seek and read into a fixed bytearray that
-                        # can be wiped.
-                        if b'BEGIN USER NKEY SEED' in line:
-                            nkey_start_pos = f.tell()
-                            try:
-                                next(f)
-                            except StopIteration:
-                                raise ErrInvalidUserCredentials
-                            nkey_end_pos = f.tell()
-                            nkey_size = nkey_end_pos - nkey_start_pos - 1
-                            f.seek(nkey_start_pos)
-
-                            # Only gather enough bytes for the user seed
-                            # into the pre allocated bytearray.
-                            user_seed = bytearray(nkey_size)
-                            f.readinto(user_seed)  # type: ignore[attr-defined]
+                        pass
                 kp = nkeys.from_seed(user_seed)
                 raw_signed = kp.sign(nonce.encode())
                 sig = base64.b64encode(raw_signed)
