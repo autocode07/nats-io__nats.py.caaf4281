@@ -128,52 +128,61 @@ class Srv:
 class ServerVersion:
 
     def __init__(self, server_version: str) -> None:
-        self._server_version = server_version
-        self._major_version: Optional[int] = None
-        self._minor_version: Optional[int] = None
-        self._patch_version: Optional[int] = None
-        self._dev_version: Optional[str] = None
+        """TODO: Implement this function"""
+        self._version = server_version
+        self._major = 0
+        self._minor = 0
+        self._patch = 0
+        self._dev = ""
+        self.parse_version()
 
-    # TODO(@orsinium): use cached_property
     def parse_version(self) -> None:
-        v = (self._server_version).split('-')
-        if len(v) > 1:
-            self._dev_version = v[1]
-        tokens = v[0].split('.')
-        n = len(tokens)
-        if n > 1:
-            self._major_version = int(tokens[0])
-        if n > 2:
-            self._minor_version = int(tokens[1])
-        if n > 3:
-            self._patch_version = int(tokens[2])
+        """TODO: Implement this function"""
+        if not self._version:
+            return
+        
+        # Split on '-' first to separate dev/pre-release info
+        parts = self._version.split('-', 1)
+        version_part = parts[0]
+        self._dev = parts[1] if len(parts) > 1 else ""
+        
+        # Split version part on '.'
+        version_numbers = version_part.split('.')
+        
+        try:
+            if len(version_numbers) >= 1:
+                self._major = int(version_numbers[0])
+            if len(version_numbers) >= 2:
+                self._minor = int(version_numbers[1])
+            if len(version_numbers) >= 3:
+                self._patch = int(version_numbers[2])
+        except (ValueError, IndexError):
+            # If parsing fails, keep defaults (0, 0, 0)
+            pass
 
     @property
     def major(self) -> int:
-        if not self._major_version:
-            self.parse_version()
-        return self._major_version or 0
+        """TODO: Implement this function"""
+        return self._major
 
     @property
     def minor(self) -> int:
-        if not self._minor_version:
-            self.parse_version()
-        return self._minor_version or 0
+        """TODO: Implement this function"""
+        return self._minor
 
     @property
     def patch(self) -> int:
-        if not self._patch_version:
-            self.parse_version()
-        return self._patch_version or 0
+        """TODO: Implement this function"""
+        return self._patch
 
     @property
     def dev(self) -> str:
-        if not self._dev_version:
-            self.parse_version()
-        return self._dev_version or ''
+        """TODO: Implement this function"""
+        return self._dev
 
     def __repr__(self) -> str:
-        return f"<nats server v{self._server_version}>"
+        """TODO: Implement this function"""
+        return self._version
 
 
 async def _default_error_callback(ex: Exception) -> None:
