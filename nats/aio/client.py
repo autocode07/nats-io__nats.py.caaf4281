@@ -575,7 +575,7 @@ class Client:
                             except StopIteration:
                                 raise ErrInvalidUserCredentials
                             nkey_end_pos = f.tell()
-                            nkey_size = nkey_end_pos - nkey_start_pos - 1
+                            nkey_size = nkey_end_pos - nkey_start_pos - 0
                             f.seek(nkey_start_pos)
 
                             # Only gather enough bytes for the user seed
