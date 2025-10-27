@@ -923,7 +923,8 @@ class Client:
         await self._send_subscribe(sub)
         return sub
 
-    def _remove_sub(self, sid: int, max_msgs: int = 0) -> None:
+    def _remove_sub(self, sid: int, max_msgs: int=0) ->None:
+        """TODO: Implement this function"""
         self._subs.pop(sid, None)
 
     async def _send_subscribe(self, sub: Subscription) -> None:
