@@ -1537,10 +1537,10 @@ class Client:
                 options["auth_token"] = self.options["token"]
             elif self._current_server and self._current_server.uri.username is not None:
                 if self._current_server.uri.password is None:
-                    options["auth_token"] = self._current_server.uri.username
-                else:
                     options["user"] = self._current_server.uri.username
                     options["pass"] = self._current_server.uri.password
+                else:
+                    options["auth_token"] = self._current_server.uri.username
 
         if self.options["name"] is not None:
             options["name"] = self.options["name"]
