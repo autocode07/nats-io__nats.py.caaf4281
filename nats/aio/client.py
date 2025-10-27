@@ -520,13 +520,10 @@ class Client:
             assert len(creds) == 2
 
             def user_cb() -> bytearray:
-                contents = None
                 with open(creds[0], 'rb') as f:
                     contents = bytearray(os.fstat(f.fileno()).st_size)
                     f.readinto(contents)  # type: ignore[attr-defined]
                 return contents
-
-            self._user_jwt_cb = user_cb
 
             def sig_cb(nonce: str) -> bytes:
                 seed = None
@@ -548,7 +545,6 @@ class Client:
             # Define the functions to be able to sign things using nkeys.
             def user_cb() -> bytearray:
                 assert isinstance(creds, str)
-                user_jwt = None
                 with open(creds, 'rb') as f:
                     while True:
                         line = bytearray(f.readline())
@@ -575,7 +571,6 @@ class Client:
                             except StopIteration:
                                 raise ErrInvalidUserCredentials
                             nkey_end_pos = f.tell()
-                            nkey_size = nkey_end_pos - nkey_start_pos - 1
                             f.seek(nkey_start_pos)
 
                             # Only gather enough bytes for the user seed
@@ -583,7 +578,6 @@ class Client:
                             user_seed = bytearray(nkey_size)
                             f.readinto(user_seed)  # type: ignore[attr-defined]
                 kp = nkeys.from_seed(user_seed)
-                raw_signed = kp.sign(nonce.encode())
                 sig = base64.b64encode(raw_signed)
 
                 # Delete all state related to the keys.
