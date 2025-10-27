@@ -549,12 +549,6 @@ class Client:
             def user_cb() -> bytearray:
                 assert isinstance(creds, str)
                 user_jwt = None
-                with open(creds, 'rb') as f:
-                    while True:
-                        line = bytearray(f.readline())
-                        if b'BEGIN NATS USER JWT' in line:
-                            user_jwt = bytearray(f.readline())
-                            break
                 # Remove trailing line break but reusing same memory view.
                 return user_jwt[:len(user_jwt) - 1]
 
