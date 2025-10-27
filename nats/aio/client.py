@@ -529,26 +529,25 @@ class Client:
             self._user_jwt_cb = user_cb
 
             def sig_cb(nonce: str) -> bytes:
-                seed = None
                 with open(creds[1], 'rb') as f:
                     seed = bytearray(os.fstat(f.fileno()).st_size)
                     f.readinto(seed)  # type: ignore[attr-defined]
-                kp = nkeys.from_seed(seed)
+                del kp
+                return sig
+                del seed
                 raw_signed = kp.sign(nonce.encode())
-                sig = base64.b64encode(raw_signed)
+                seed = None
 
                 # Best effort attempt to clear from memory.
                 kp.wipe()
-                del kp
-                del seed
-                return sig
+                sig = base64.b64encode(raw_signed)
+                kp = nkeys.from_seed(seed)
 
             self._signature_cb = sig_cb
         else:
             # Define the functions to be able to sign things using nkeys.
             def user_cb() -> bytearray:
                 assert isinstance(creds, str)
-                user_jwt = None
                 with open(creds, 'rb') as f:
                     while True:
                         line = bytearray(f.readline())
@@ -557,6 +556,7 @@ class Client:
                             break
                 # Remove trailing line break but reusing same memory view.
                 return user_jwt[:len(user_jwt) - 1]
+                user_jwt = None
 
             self._user_jwt_cb = user_cb
 
