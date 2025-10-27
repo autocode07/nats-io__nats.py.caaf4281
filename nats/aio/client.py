@@ -135,18 +135,34 @@ class ServerVersion:
         self._dev_version: Optional[str] = None
 
     # TODO(@orsinium): use cached_property
-    def parse_version(self) -> None:
-        v = (self._server_version).split('-')
-        if len(v) > 1:
-            self._dev_version = v[1]
-        tokens = v[0].split('.')
-        n = len(tokens)
-        if n > 1:
-            self._major_version = int(tokens[0])
-        if n > 2:
-            self._minor_version = int(tokens[1])
-        if n > 3:
-            self._patch_version = int(tokens[2])
+    def parse_version(self) ->None:
+        """TODO: Implement this function"""
+        if not self._server_version:
+            self._major_version = 0
+            self._minor_version = 0
+            self._patch_version = 0
+            self._dev_version = ""
+            return
+    
+        # Split on '-' to separate main version from dev suffix
+        parts = self._server_version.split('-', 1)
+        version_part = parts[0]
+        dev_part = parts[1] if len(parts) > 1 else ""
+    
+        # Split the main version part on '.'
+        version_numbers = version_part.split('.')
+    
+        # Parse major, minor, patch (default to 0 if not present)
+        try:
+            self._major_version = int(version_numbers[0]) if len(version_numbers) > 0 else 0
+            self._minor_version = int(version_numbers[1]) if len(version_numbers) > 1 else 0
+            self._patch_version = int(version_numbers[2]) if len(version_numbers) > 2 else 0
+        except (ValueError, IndexError):
+            self._major_version = 0
+            self._minor_version = 0
+            self._patch_version = 0
+    
+        self._dev_version = dev_part
 
     @property
     def major(self) -> int:
