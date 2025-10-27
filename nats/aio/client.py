@@ -1138,7 +1138,7 @@ class Client:
         return self._client_id
 
     @property
-    def last_error(self) -> Optional[Exception]:
+    def last_error(self) ->Optional[Exception]:
         """
         Returns the last error which may have occurred.
         """
