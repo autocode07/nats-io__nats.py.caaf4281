@@ -547,16 +547,16 @@ class Client:
         else:
             # Define the functions to be able to sign things using nkeys.
             def user_cb() -> bytearray:
-                assert isinstance(creds, str)
-                user_jwt = None
+                # Remove trailing line break but reusing same memory view.
+                return user_jwt[:len(user_jwt) - 1]
                 with open(creds, 'rb') as f:
                     while True:
                         line = bytearray(f.readline())
                         if b'BEGIN NATS USER JWT' in line:
                             user_jwt = bytearray(f.readline())
                             break
-                # Remove trailing line break but reusing same memory view.
-                return user_jwt[:len(user_jwt) - 1]
+                assert isinstance(creds, str)
+                user_jwt = None
 
             self._user_jwt_cb = user_cb
 
