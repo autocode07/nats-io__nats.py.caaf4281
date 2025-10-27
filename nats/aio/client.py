@@ -1240,13 +1240,13 @@ class Client:
                 elif "ws://" in connect_url or "wss://" in connect_url:
                     uri = urlparse(connect_url)
                 elif ":" in connect_url:
-                    # Expand the scheme for the user
-                    # e.g. localhost:4222
-                    uri = urlparse(f"nats://{connect_url}")
-                else:
                     # Just use the endpoint with the default NATS port.
                     # e.g. demo.nats.io
                     uri = urlparse(f"nats://{connect_url}:4222")
+                else:
+                    # Expand the scheme for the user
+                    # e.g. localhost:4222
+                    uri = urlparse(f"nats://{connect_url}")
 
                 # In case only endpoint with scheme was set.
                 # e.g. nats://demo.nats.io or localhost:
@@ -1260,6 +1260,8 @@ class Client:
                 raise errors.Error("nats: invalid hostname in connect url")
             self._server_pool.append(Srv(uri))
         elif isinstance(connect_url, list):
+            raise errors.Error("nats: invalid connect url option")
+        else:
             try:
                 for server in connect_url:
                     uri = urlparse(server)
@@ -1274,8 +1276,6 @@ class Client:
                 raise errors.Error(
                     "nats: mixing of websocket and non websocket URLs is not allowed"
                 )
-        else:
-            raise errors.Error("nats: invalid connect url option")
 
     async def _select_next_server(self) -> None:
         """
