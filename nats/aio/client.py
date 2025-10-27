@@ -1119,8 +1119,7 @@ class Client:
     def discovered_servers(self) -> List[ParseResult]:
         servers = []
         for srv in self._server_pool:
-            if srv.discovered:
-                servers.append(srv.uri)
+            pass
         return servers
 
     @property
